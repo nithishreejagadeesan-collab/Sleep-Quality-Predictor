@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sleep Quality Predictor</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#312e81);
+min-height:100vh;
+color:white;
+}
+
+.navbar{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+}
+
+.hero{
+padding:60px 0;
+}
+
+.glass{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+border-radius:25px;
+padding:35px;
+box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+
+.form-control,.form-select{
+margin-bottom:15px;
+border-radius:12px;
+padding:12px;
+}
+
+.btn-custom{
+width:100%;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:12px;
+padding:14px;
+font-size:18px;
+}
+
+.btn-custom:hover{
+background:#1d4ed8;
+}
+
+.feature-card{
+background:rgba(255,255,255,.10);
+padding:25px;
+border-radius:20px;
+text-align:center;
+transition:.3s;
+margin-top:25px;
+}
+
+.feature-card:hover{
+transform:translateY(-8px);
+}
+
+footer{
+margin-top:60px;
+text-align:center;
+padding:20px;
+color:#ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">
+🌙 Sleep AI
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/dashboard">Dashboard</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/history">History</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/login">Login</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/register">Register</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-6 d-flex align-items-center">
+
+<div>
+
+<h1 class="display-4 fw-bold">
+AI Sleep Quality Predictor
+</h1>
+
+<p class="lead mt-3">
+Predict your sleep quality using Artificial Intelligence and Machine Learning.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="glass">
+
+<h3 class="text-center mb-4">
+
+Prediction Form
+
+</h3>
+<form action="/predict" method="POST">
+
+<label class="mb-2">Gender</label>
+<select class="form-select" name="Gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<label class="mb-2">Age</label>
+<input type="number" class="form-control" name="Age" placeholder="Enter Age" required>
+
+<label class="mb-2">Occupation</label>
+<select class="form-select" name="Occupation" required>
+<option value="">Select Occupation</option>
+<option>Accountant</option>
+<option>Doctor</option>
+<option>Engineer</option>
+<option>Lawyer</option>
+<option>Manager</option>
+<option>Nurse</option>
+<option>Sales Representative</option>
+<option>Salesperson</option>
+<option>Scientist</option>
+<option>Software Engineer</option>
+<option>Teacher</option>
+</select>
+
+<label class="mb-2">Sleep Duration (Hours)</label>
+<input type="number" step="0.1" class="form-control" name="Sleep Duration" placeholder="Example: 7.5" required>
+
+<label class="mb-2">Physical Activity Level</label>
+<input type="number" class="form-control" name="Physical Activity Level" placeholder="0 - 100" required>
+
+<label class="mb-2">Stress Level</label>
+<input type="number" class="form-control" name="Stress Level" placeholder="1 - 10" required>
+
+<label class="mb-2">BMI Category</label>
+<select class="form-select" name="BMI Category" required>
+<option value="">Select BMI Category</option>
+<option>Normal</option>
+<option>Normal Weight</option>
+<option>Overweight</option>
+<option>Obese</option>
+</select>
+
+<label class="mb-2">Blood Pressure</label>
+<select class="form-select" name="Blood Pressure" required>
+<option value="">Select Blood Pressure</option>
+<option>115/75</option>
+<option>115/78</option>
+<option>117/76</option>
+<option>118/75</option>
+<option>118/76</option>
+<option>119/77</option>
+<option>120/80</option>
+<option>121/79</option>
+<option>122/80</option>
+<option>125/80</option>
+<option>125/82</option>
+<option>126/83</option>
+<option>128/84</option>
+<option>130/85</option>
+<option>135/88</option>
+<option>140/90</option>
+</select>
+
+<label class="mb-2">Heart Rate</label>
+<input type="number" class="form-control" name="Heart Rate" placeholder="Heart Rate" required>
+
+<label class="mb-2">Daily Steps</label>
+<input type="number" class="form-control" name="Daily Steps" placeholder="Daily Steps" required>
+
+<label class="mb-2">Sleep Disorder</label>
+<select class="form-select" name="Sleep Disorder" required>
+<option value="">Select Sleep Disorder</option>
+<option value="">No Sleep Disorder</option>
+<option>Insomnia</option>
+<option>Sleep Apnea</option>
+</select>
+
+<button class="btn btn-custom mt-4">
+<i class="fa-solid fa-moon"></i>
+Predict Sleep Quality
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+<div class="row mt-5">
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-brain fa-3x mb-3"></i>
+
+<h4>AI Prediction</h4>
+
+<p>
+Uses Machine Learning to predict sleep quality accurately.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-chart-line fa-3x mb-3"></i>
+
+<h4>Analytics</h4>
+
+<p>
+Track your sleep performance and understand your sleep habits.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-heart-pulse fa-3x mb-3"></i>
+
+<h4>Health Tips</h4>
+
+<p>
+Receive personalized suggestions to improve your sleep quality.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<hr>
+
+<p>
+
+© 2026 Sleep Quality Predictor
+
+<br>
+
+Developed using Flask, Python & Machine Learning
+
+</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

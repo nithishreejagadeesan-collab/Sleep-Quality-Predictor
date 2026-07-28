@@ -1,0 +1,150 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#312e81);
+
+    min-height:100vh;
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+.navbar{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+}
+
+.navbar-brand{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.hero{
+
+    padding:80px 0;
+
+}
+
+.glass{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.4);
+
+}
+
+.form-control,.form-select{
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+
+    padding:12px;
+
+}
+
+.btn-custom{
+
+    width:100%;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.btn-custom:hover{
+
+    background:#1d4ed8;
+
+    transform:scale(1.03);
+
+}
+
+.feature-card{
+
+    background:rgba(255,255,255,.10);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+    text-align:center;
+
+    margin-top:30px;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.feature-card i{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+    color:#60a5fa;
+
+}
+
+footer{
+
+    margin-top:60px;
+
+    text-align:center;
+
+    padding:30px;
+
+    color:#ddd;
+
+}
+
+.card{
+
+    border-radius:20px;
+
+    border:none;
+
+}
+
+canvas{
+
+    margin-top:20px;
+
+}
